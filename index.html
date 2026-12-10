@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eyes straight Trainning — Daily Focus & Classroom Eye-Contact Trainer</title>
+  <!-- Tailwind CSS CDN for clean, responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #040814;
+      --card-bg: rgba(11, 19, 38, 0.86);
+      --gold-accent: #fbbf24;
+      --cyan-accent: #22d3ee;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      overflow-x: hidden;
+      /* Deep starry night & subtle geometric optics backdrop */
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.12), transparent 36%),
+        radial-gradient(circle at 84% 16%, rgba(251, 191, 36, 0.11), transparent 38%),
+        radial-gradient(1px 1px at 24px 36px, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 95px 140px, rgba(34, 211, 238, 0.5), transparent),
+        radial-gradient(1px 1px at 175px 72px, rgba(251, 191, 36, 0.5), transparent),
+        radial-gradient(1px 1px at 260px 210px, rgba(255, 255, 255, 0.35), transparent);
+      background-size: 100% 100%, 100% 100%, 280px 240px, 320px 290px, 240px 220px, 360px 310px;
+    }
+
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 18px 45px -14px rgba(2, 6, 23, 0.85);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.45);
+    }
+
+    .cyan-glow {
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.38);
+    }
+
+    /* Webcam Mirror Alignment Video */
+    .mirror-video {
+      transform: scaleX(-1);
+    }
+
+    /* Gentle breathing animation for Relaxation Cooldown */
+    @keyframes calmBreathe {
+      0%, 100% {
+        transform: scale(0.86);
+        box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+      }
+      50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 48px rgba(251, 191, 36, 0.48);
+      }
+    }
+
+    .breathe-orb {
+      animation: calmBreathe 8s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ============ TOP NAVIGATION & GAMIFICATION HEADER ============ -->
+  <header class="sticky top-0 z-30 glass-card border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-amber-400/20 shrink-0">
+          👁️
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-white">
+              Eyes straight <span class="text-amber-300">Trainning</span>
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+              5-Min Daily Focus Routine
+            </span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Visual Focus, Convergence &amp; Classroom Eye-Contact Trainer
+          </p>
+        </div>
+      </div>
+
+      <!-- Daily Streak, XP Score, Session Timer & Sound Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-amber-400/35 flex items-center gap-2">
+          <span class="text-base">🔥</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Daily Streak</div>
+            <div id="stat-streak" class="font-mono-num text-xs sm:text-sm font-extrabold text-amber-300">0 Days</div>
+          </div>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-cyan-400/35 flex items-center gap-2">
+          <span class="text-base">⭐</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Focus XP</div>
+            <div id="stat-xp" class="font-mono-num text-xs sm:text-sm font-extrabold text-cyan-300">0 XP</div>
+          </div>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 flex items-center gap-2">
+          <span class="text-base">⏱️</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Today&apos;s Practice</div>
+            <div id="stat-timer" class="font-mono-num text-xs sm:text-sm font-extrabold text-emerald-300">00:00 / 05:00</div>
+          </div>
+        </div>
+
+        <button
+          id="btn-sound-toggle"
+          type="button"
+          aria-pressed="true"
+          class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-300 transition cursor-pointer"
+          title="Toggle gentle audio chimes"
+        >
+          🔔 Chimes: ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN APPLICATION CONTAINER ============ -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- 1. GENTLE WELLNESS & OPTOMETRIST DISCLAIMER BANNER -->
+    <section
+      aria-label="Wellness and Eye Care Specialist Notice"
+      class="glass-card rounded-2xl p-4 sm:p-5 border border-amber-400/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+    >
+      <div class="flex items-start gap-3">
+        <span class="text-2xl shrink-0 mt-0.5">🩺</span>
+        <div class="space-y-1">
+          <h2 class="text-sm sm:text-base font-extrabold text-amber-300">
+            Daily Visual Coordination &amp; Classroom Confidence Support
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            Consistent daily eye exercises help strengthen visual focus, convergence stamina, and steady straight-ahead gaze awareness while teaching. Because lifelong eye alignment differences (such as <strong>strabismus</strong> or <strong>amblyopia</strong>) vary from person to person, we also recommend consulting an <strong>optometrist or ophthalmologist</strong> for a personalized clinical evaluation alongside your daily practice.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
+        <button
+          id="btn-start-daily-routine"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-400/20 transition cursor-pointer"
+        >
+          ▶ Start 5-Min Daily Routine
+        </button>
+      </div>
+    </section>
+
+    <!-- 5-MINUTE DAILY ROUTINE STEPPER & PROGRESS BAR -->
+    <section class="glass-card rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Daily 4-Step Training Circuit</span>
+          <span id="routine-completion-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-amber-300 border border-amber-400/30">
+            0 / 4 Drills Completed Today
+          </span>
+        </div>
+        <div class="text-xs text-slate-400">
+          Keyboard Shortcut: Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-mono-num">Space</kbd> to lock gaze / confirm target
+        </div>
+      </div>
+
+      <!-- 4 Exercise Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" role="tablist" aria-label="Eye Training Exercises">
+        <button
+          type="button"
+          role="tab"
+          data-ex="1"
+          class="ex-tab-btn text-left p-3 rounded-xl border-2 border-amber-400 bg-amber-400/10 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between text-xs font-extrabold text-amber-300">
+            <span>DRILL 1 · 75s</span>
+            <span id="check-ex-1">○</span>
+          </div>
+          <div class="text-sm font-bold text-white mt-0.5">Brock String &amp; Convergence</div>
+          <div class="text-[11px] text-slate-300">Near · Mid · Far bead fusion</div>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-ex="2"
+          class="ex-tab-btn text-left p-3 rounded-xl border border-slate-700/80 bg-slate-950/60 hover:border-cyan-400/50 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between text-xs font-extrabold text-cyan-300">
+            <span>DRILL 2 · 90s</span>
+            <span id="check-ex-2">○</span>
+          </div>
+          <div class="text-sm font-bold text-white mt-0.5">Classroom Eye-Contact</div>
+          <div class="text-[11px] text-slate-300">9-student gaze lock &amp; name call</div>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-ex="3"
+          class="ex-tab-btn text-left p-3 rounded-xl border border-slate-700/80 bg-slate-950/60 hover:border-cyan-400/50 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between text-xs font-extrabold text-cyan-300">
+            <span>DRILL 3 · 75s</span>
+            <span id="check-ex-3">○</span>
+          </div>
+          <div class="text-sm font-bold text-white mt-0.5">Smooth Pursuit &amp; Lock</div>
+          <div class="text-[11px] text-slate-300">Track orb &amp; snap center fixation</div>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-ex="4"
+          class="ex-tab-btn text-left p-3 rounded-xl border border-slate-700/80 bg-slate-950/60 hover:border-cyan-400/50 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-300">
+            <span>DRILL 4 · 60s</span>
+            <span id="check-ex-4">○</span>
+          </div>
+          <div class="text-sm font-bold text-white mt-0.5">20-20-20 Palming Cooldown</div>
+          <div class="text-[11px] text-slate-300">Guided blink &amp; strain release</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ MAIN WORKSPACE: ACTIVE EXERCISE STAGE + LIVE WEBCAM ALIGNMENT MIRROR ============ -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT 8 COLUMNS: INTERACTIVE TRAINING STAGE -->
+      <section class="lg:col-span-8 glass-card rounded-2xl overflow-hidden border border-cyan-400/30">
+        <!-- Stage Top Status Bar -->
+        <div class="px-4 sm:px-5 py-3.5 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="stage-drill-tag" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+              Exercise 1 of 4 · Vergence &amp; Single-Image Fusion
+            </span>
+            <h2 id="stage-drill-title" class="text-base sm:text-lg font-black text-white">
+              Brock String &amp; Convergence Target
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono-num font-bold text-cyan-300">
+              Drill Timer: <span id="drill-countdown">01:15</span>
+            </div>
+            <button
+              id="btn-complete-drill"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+            >
+              ✓ Complete &amp; Next (+50 XP)
+            </button>
+          </div>
+        </div>
+
+        <!-- ============ EXERCISE 1: BROCK STRING & CONVERGENCE TARGET ============ -->
+        <div id="panel-ex-1" class="exercise-panel p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/75 border border-slate-800 rounded-xl p-3 text-xs">
+            <p class="text-slate-200 max-w-xl">
+              <strong>How to train:</strong> Sit comfortably at arm&apos;s length from your screen. Focus both eyes onto the highlighted bead until you see a single crisp sphere with two strings forming an &ldquo;X&rdquo; right through it, then hold steady during the <strong>3-2-1 Gold Lock</strong>.
+            </p>
+            <div class="flex items-center gap-2">
+              <button
+                id="btn-brock-anaglyph"
+                type="button"
+                aria-pressed="false"
+                class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold transition cursor-pointer"
+              >
+                👓 Red/Cyan Balance: OFF
+              </button>
+              <button
+                id="btn-brock-auto"
+                type="button"
+                aria-pressed="true"
+                class="px-3 py-1.5 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-300 font-bold transition cursor-pointer"
+              >
+                🔄 Auto-Cycle: ON
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Brock String Canvas -->
+          <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+            <canvas id="brock-canvas" class="w-full h-[340px] sm:h-[380px] block"></canvas>
+
+            <!-- Floating 3-2-1 Focus Hold Overlay -->
+            <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              <span id="brock-depth-label" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900/90 text-cyan-300 border border-cyan-400/35">
+                Target Depth: MID BEAD (Classroom Desk Distance)
+              </span>
+              <span id="brock-hold-badge" class="px-3 py-1 rounded-full text-xs font-mono-num font-extrabold bg-slate-900/90 text-amber-300 border border-amber-400/40">
+                Hold Steady: 3.0s
+              </span>
+            </div>
+          </div>
+
+          <!-- Manual Depth Selector & Lock Button -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button type="button" data-depth="near" class="brock-depth-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">
+                1. Near Bead (Close Convergence)
+              </button>
+              <button type="button" data-depth="mid" class="brock-depth-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 border border-cyan-300 cursor-pointer">
+                2. Mid Bead (Balanced Gaze)
+              </button>
+              <button type="button" data-depth="far" class="brock-depth-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">
+                3. Far Bead (Relaxed Divergence)
+              </button>
+            </div>
+
+            <button
+              id="btn-brock-lock-now"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+            >
+              ✨ Lock Gold Fusion (+15 XP)
+            </button>
+          </div>
+        </div>
+
+        <!-- ============ EXERCISE 2: CLASSROOM EYE-CONTACT SIMULATOR ============ -->
+        <div id="panel-ex-2" class="exercise-panel hidden p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/75 border border-slate-800 rounded-xl p-3 text-xs">
+            <p class="text-slate-200 max-w-xl">
+              <strong>Classroom Drill:</strong> One student raises their hand and looks directly at you. Hold your gaze steady on the golden bridge between their eyes for <strong>4 seconds</strong> without drifting, then confirm their name out loud or click <strong>Confirm Eye Contact</strong> so your students always know who you are addressing!
+            </p>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-400/40 font-mono-num font-bold text-amber-300">
+                Eye-Contact Streak: <span id="classroom-streak">0</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Active Student Prompt Banner -->
+          <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/60 border border-amber-400/40 p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🙋</span>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-amber-300">Active Student Looking At You</div>
+                <div id="classroom-prompt-text" class="text-sm sm:text-base font-black text-white">
+                  Hold steady eye-to-eye gaze on <span class="text-cyan-300">Marie (Front Left)</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-28 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+                <div id="classroom-gaze-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-300 transition-all duration-150" style="width: 0%;"></div>
+              </div>
+              <button
+                id="btn-confirm-student-gaze"
+                type="button"
+                class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs transition cursor-pointer"
+              >
+                👁️ Confirm Gaze Lock
+              </button>
+            </div>
+          </div>
+
+          <!-- 9-Student Interactive Classroom Grid -->
+          <div id="classroom-grid" class="grid grid-cols-3 gap-3 sm:gap-4" role="group" aria-label="Classroom Students Grid">
+            <!-- Populated dynamically by JS with 9 friendly student avatars -->
+          </div>
+        </div>
+
+        <!-- ============ EXERCISE 3: SMOOTH PURSUIT & GAZE LOCK ============ -->
+        <div id="panel-ex-3" class="exercise-panel hidden p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/75 border border-slate-800 rounded-xl p-3 text-xs">
+            <p class="text-slate-200 max-w-xl">
+              <strong>Smooth Pursuit Drill:</strong> Keep your head still and follow the glowing cyan orb smoothly with both eyes only. When it pauses at the center crosshair and flashes <strong class="text-amber-300">&ldquo;LOCK CENTER!&rdquo;</strong>, hold straight-ahead fixation and press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">Space</kbd> or tap the button!
+            </p>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-pattern="horizontal" class="pursuit-pattern-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 cursor-pointer">Horizontal</button>
+              <button type="button" data-pattern="vertical" class="pursuit-pattern-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">Vertical</button>
+              <button type="button" data-pattern="figure8" class="pursuit-pattern-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">Figure-8</button>
+              <button type="button" data-pattern="diagonal" class="pursuit-pattern-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer">Diagonal</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-950">
+            <canvas id="pursuit-canvas" class="w-full h-[340px] sm:h-[380px] block"></canvas>
+
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+              <span id="pursuit-status-text" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700 text-xs font-bold text-cyan-300">
+                Tracking smoothly — keep head still...
+              </span>
+              <button
+                id="btn-pursuit-lock"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-lg transition cursor-pointer"
+              >
+                🎯 Lock Center (Space)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ EXERCISE 4: 20-20-20 PALMING & RELAXATION COOLDOWN ============ -->
+        <div id="panel-ex-4" class="exercise-panel hidden p-5 sm:p-8 text-center space-y-6">
+          <div class="max-w-xl mx-auto space-y-2">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+              20-20-20 Eye Muscle Recovery
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-white">
+              Gentle Blinking &amp; Warm Palming Cooldown
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Rub your palms together until warm, gently cup them over your closed eyes without pressing on the eyeballs, or gaze softly at an object <strong>20 feet (6 meters)</strong> away while following the breathing orb below.
+            </p>
+          </div>
+
+          <!-- Breathing Visual Orb -->
+          <div class="py-4 flex flex-col items-center justify-center">
+            <div class="w-40 h-40 rounded-full bg-gradient-to-br from-cyan-400/30 via-slate-900 to-amber-400/30 border-2 border-cyan-300/60 flex flex-col items-center justify-center breathe-orb">
+              <span id="cooldown-timer-big" class="font-mono-num text-3xl font-black text-white">60s</span>
+              <span id="cooldown-breath-cue" class="text-xs font-bold text-amber-300 mt-1">Inhale &amp; Soften Gaze</span>
+            </div>
+          </div>
+
+          <!-- Blinking & Distance Prompts -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-xs">
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <div class="font-extrabold text-cyan-300 mb-1">1. Slow Blink Reset</div>
+              <p class="text-slate-300">Blink slowly 5 times to refresh tear film and release micro-tension.</p>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <div class="font-extrabold text-amber-300 mb-1">2. 20-Foot Horizon</div>
+              <p class="text-slate-300">Look past your screen toward a distant wall or window for 20 seconds.</p>
+            </div>
+            <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3">
+              <div class="font-extrabold text-emerald-300 mb-1">3. Warm Palming</div>
+              <p class="text-slate-300">Rest warm cupped hands over closed eyes in soothing darkness.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT 4 COLUMNS: OPTIONAL LIVE WEBCAM ALIGNMENT MIRROR WIDGET -->
+      <aside class="lg:col-span-4 glass-card rounded-2xl p-4 sm:p-5 border border-amber-400/30 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">Real-Time Gaze Feedback</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-black text-white mt-0.5">
+              Live Webcam Alignment Mirror
+            </h2>
+          </div>
+          <button
+            id="btn-toggle-webcam"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition cursor-pointer shrink-0"
+          >
+            📷 Enable Mirror
+          </button>
+        </div>
+
+        <!-- Mirror Viewport with Precision Crosshair Alignment Guides -->
+        <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 aspect-[4/3] flex items-center justify-center">
+          <video
+            id="webcam-video"
+            autoplay
+            playsinline
+            muted
+            class="hidden w-full h-full object-cover mirror-video"
+          ></video>
+
+          <!-- Graceful Fallback Placeholder when Camera is Off or Denied -->
+          <div id="webcam-fallback" class="p-5 text-center space-y-2.5">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-900 border border-cyan-500/30 flex items-center justify-center text-2xl">
+              🪞
+            </div>
+            <p class="text-xs font-bold text-slate-200">
+              Optional Straight-Ahead Gaze Mirror
+            </p>
+            <p id="webcam-status-msg" class="text-[11px] text-slate-400 leading-relaxed">
+              Enable your camera to align your pupils with the horizontal &amp; vertical crosshair guides while practicing classroom eye contact.
+            </p>
+          </div>
+
+          <!-- Precision Eye-Alignment Crosshair Overlay -->
+          <div class="absolute inset-0 pointer-events-none flex items-center justify-center" aria-hidden="true">
+            <!-- Center Vertical Nose-Bridge Line -->
+            <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-amber-400/65"></div>
+            <!-- Horizontal Eye-Level Line -->
+            <div class="absolute left-0 right-0 top-[44%] h-[1.5px] bg-cyan-400/70"></div>
+            <!-- Left & Right Pupil Target Rings -->
+            <div class="w-full flex items-center justify-center gap-14 -mt-5">
+              <div class="w-11 h-11 rounded-full border-2 border-dashed border-cyan-300/80 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-300"></div>
+              </div>
+              <div class="w-11 h-11 rounded-full border-2 border-dashed border-cyan-300/80 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-amber-300"></div>
+              </div>
+            </div>
+            <!-- Center Bridge Anchor Dot -->
+            <div class="absolute top-[44%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 border-amber-300 bg-slate-950/60"></div>
+          </div>
+        </div>
+
+        <!-- Mirror Alignment Tips & Privacy Guarantee -->
+        <div class="space-y-2.5 text-xs">
+          <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-3 space-y-1">
+            <div class="font-bold text-amber-300">Teacher Classroom Tip:</div>
+            <p class="text-slate-300 leading-relaxed">
+              Align your nose bridge with the vertical gold line and center both eyes inside the cyan rings. When addressing a student, turn your head slightly toward them first so both eyes point straight ahead together.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-2 text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-2.5">
+            <span>🔒</span>
+            <span><strong>100% Private &amp; Local:</strong> Camera video stays exclusively inside your browser memory and is never recorded or sent to any server.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- ============ TOAST FEEDBACK BANNER ============ -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-950/95 border border-amber-400/60 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl"
+  ></div>
+
+  <!-- ============ FOOTER WITH CREATOR ATTRIBUTION ============ -->
+  <footer class="glass-card border-t border-slate-800/90 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <div>
+        <strong class="text-white">Eyes straight Trainning</strong> · Daily Visual Focus, Convergence &amp; Classroom Eye-Contact Game
+      </div>
+      <div>
+        Created by <strong class="text-cyan-300">Gesner Deslandes</strong> (<span class="text-amber-300">GlobalInternet.py</span>)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ ZERO-DEPENDENCY INTERACTIVE ENGINE ============ -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------- 1. PERSISTENT PROGRESS & GAMIFICATION STATE --------------------
+      const STORAGE_KEY = 'eyes_straight_trainning_progress_v1';
+      const DAILY_GOAL_SECONDS = 300; // 5 minutes = 300 seconds
+
+      function getTodayDateStr() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function loadProgress() {
+        const today = getTodayDateStr();
+        const fallback = {
+          streak: 1,
+          lastPracticeDate: today,
+          xp: 0,
+          todaySeconds: 0,
+          completedDrillsToday: []
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          if (parsed.lastPracticeDate !== today) {
+            // Check if yesterday was practiced to maintain streak
+            const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+            const nextStreak = parsed.lastPracticeDate === yesterday ? (parsed.streak || 1) + 1 : 1;
+            return {
+              streak: nextStreak,
+              lastPracticeDate: today,
+              xp: parsed.xp || 0,
+              todaySeconds: 0,
+              completedDrillsToday: []
+            };
+          }
+          return {
+            streak: parsed.streak || 1,
+            lastPracticeDate: today,
+            xp: parsed.xp || 0,
+            todaySeconds: parsed.todaySeconds || 0,
+            completedDrillsToday: Array.isArray(parsed.completedDrillsToday) ? parsed.completedDrillsToday : []
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      let progress = loadProgress();
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      // -------------------- 2. GENTLE WEB AUDIO CHIMES --------------------
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playChime(freq = 528, duration = 0.28, type = 'sine') {
+        if (!soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.09, audioCtx.currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (err) {
+          // Ignore audio context autoplay blocks
+        }
+      }
+
+      const btnSoundToggle = document.getElementById('btn-sound-toggle');
+      btnSoundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        btnSoundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        btnSoundToggle.textContent = soundEnabled ? '🔔 Chimes: ON' : '🔕 Chimes: OFF';
+        if (soundEnabled) playChime(660, 0.2);
+      });
+
+      // -------------------- 3. TOAST & STATS UI UPDATER --------------------
+      const toastBanner = document.getElementById('toast-banner');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastBanner.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 3000);
+      }
+
+      function formatSeconds(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return `${mm}:${ss}`;
+      }
+
+      function addXp(amount, reasonText) {
+        progress.xp += amount;
+        saveProgress();
+        updateHeaderStats();
+        if (reasonText) {
+          showToast(`+${amount} XP — ${reasonText}`);
+        }
+      }
+
+      function updateHeaderStats() {
+        document.getElementById('stat-streak').textContent = `${progress.streak} ${progress.streak === 1 ? 'Day' : 'Days'}`;
+        document.getElementById('stat-xp').textContent = `${progress.xp} XP`;
+        document.getElementById('stat-timer').textContent = `${formatSeconds(progress.todaySeconds)} / 05:00`;
+
+        const doneCount = progress.completedDrillsToday.length;
+        document.getElementById('routine-completion-badge').textContent = `${doneCount} / 4 Drills Completed Today`;
+
+        [1, 2, 3, 4].forEach((num) => {
+          const checkEl = document.getElementById(`check-ex-${num}`);
+          if (checkEl) {
+            const isDone = progress.completedDrillsToday.includes(num);
+            checkEl.textContent = isDone ? '✅' : '○';
+          }
+        });
+      }
+
+      // -------------------- 4. EXERCISE SWITCHER & DRILL COUNTDOWN --------------------
+      const DRILL_META = {
+        1: {
+          tag: 'Exercise 1 of 4 · Vergence & Single-Image Fusion',
+          title: 'Brock String & Convergence Target',
+          seconds: 75
+        },
+        2: {
+          tag: 'Exercise 2 of 4 · Real-World Teaching Simulation',
+          title: 'Classroom Eye-Contact Simulator',
+          seconds: 90
+        },
+        3: {
+          tag: 'Exercise 3 of 4 · Oculomotor Tracking & Center Snap',
+          title: 'Smooth Pursuit & Gaze Lock',
+          seconds: 75
+        },
+        4: {
+          tag: 'Exercise 4 of 4 · Strain Relief & Recovery',
+          title: '20-20-20 Palming & Relaxation Cooldown',
+          seconds: 60
+        }
+      };
+
+      let activeExercise = 1;
+      let drillSecondsLeft = DRILL_META[1].seconds;
+      let routineRunning = true;
+
+      function switchExercise(num) {
+        activeExercise = num;
+        drillSecondsLeft = DRILL_META[num].seconds;
+        document.getElementById('stage-drill-tag').textContent = DRILL_META[num].tag;
+        document.getElementById('stage-drill-title').textContent = DRILL_META[num].title;
+        document.getElementById('drill-countdown').textContent = formatSeconds(drillSecondsLeft);
+
+        document.querySelectorAll('.exercise-panel').forEach((panel) => panel.classList.add('hidden'));
+        const activePanel = document.getElementById(`panel-ex-${num}`);
+        if (activePanel) activePanel.classList.remove('hidden');
+
+        document.querySelectorAll('.ex-tab-btn').forEach((btn) => {
+          const btnNum = Number(btn.getAttribute('data-ex'));
+          if (btnNum === num) {
+            btn.className = 'ex-tab-btn text-left p-3 rounded-xl border-2 border-amber-400 bg-amber-400/10 transition cursor-pointer';
+          } else {
+            btn.className = 'ex-tab-btn text-left p-3 rounded-xl border border-slate-700/80 bg-slate-950/60 hover:border-cyan-400/50 transition cursor-pointer';
+          }
+        });
+
+        if (num === 1) resizeBrockCanvas();
+        if (num === 3) resizePursuitCanvas();
+        playChime(440 + num * 60, 0.22);
+      }
+
+      document.querySelectorAll('.ex-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const num = Number(btn.getAttribute('data-ex'));
+          switchExercise(num);
+        });
+      });
+
+      function completeCurrentDrill() {
+        if (!progress.completedDrillsToday.includes(activeExercise)) {
+          progress.completedDrillsToday.push(activeExercise);
+        }
+        addXp(50, `Completed ${DRILL_META[activeExercise].title}!`);
+        playChime(659.25, 0.35);
+
+        const nextDrill = activeExercise < 4 ? activeExercise + 1 : 1;
+        switchExercise(nextDrill);
+      }
+
+      document.getElementById('btn-complete-drill').addEventListener('click', completeCurrentDrill);
+
+      document.getElementById('btn-start-daily-routine').addEventListener('click', () => {
+        routineRunning = true;
+        switchExercise(1);
+        showToast('5-Minute Daily Routine started! Focus on Bead 1.');
+      });
+
+      // Global 1-second session & drill ticker
+      setInterval(() => {
+        if (!routineRunning) return;
+        progress.todaySeconds += 1;
+        if (progress.todaySeconds === DAILY_GOAL_SECONDS) {
+          playChime(880, 0.5);
+          showToast('🎉 5-Minute Daily Eye Goal Reached! Great consistency!');
+        }
+        if (progress.todaySeconds % 10 === 0) {
+          saveProgress();
+        }
+        updateHeaderStats();
+
+        if (drillSecondsLeft > 0) {
+          drillSecondsLeft -= 1;
+          document.getElementById('drill-countdown').textContent = formatSeconds(drillSecondsLeft);
+          if (activeExercise === 4) {
+            document.getElementById('cooldown-timer-big').textContent = `${drillSecondsLeft}s`;
+            const phase = Math.floor((60 - drillSecondsLeft) / 4) % 2;
+            document.getElementById('cooldown-breath-cue').textContent =
+              phase === 0 ? 'Inhale Slowly · Soften Eyes' : 'Exhale · Blink & Release';
+          }
+          if (drillSecondsLeft === 0) {
+            completeCurrentDrill();
+          }
+        }
+      }, 1000);
+
+      // -------------------- 5. EXERCISE 1: BROCK STRING & CONVERGENCE CANVAS --------------------
+      const brockCanvas = document.getElementById('brock-canvas');
+      const brockCtx = brockCanvas.getContext('2d');
+      let brockDepth = 'mid'; // 'near' | 'mid' | 'far'
+      let brockAnaglyph = false;
+      let brockAutoCycle = true;
+      let brockHoldTimer = 3.0;
+      let brockGoldFlash = 0;
+
+      function resizeBrockCanvas() {
+        const rect = brockCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          brockCanvas.width = rect.width * (window.devicePixelRatio || 1);
+          brockCanvas.height = rect.height * (window.devicePixelRatio || 1);
+        }
+      }
+
+      function setBrockDepth(depth) {
+        brockDepth = depth;
+        brockHoldTimer = 3.0;
+        const labels = {
+          near: 'Target Depth: NEAR BEAD (Close Convergence)',
+          mid: 'Target Depth: MID BEAD (Classroom Desk Distance)',
+          far: 'Target Depth: FAR BEAD (Relaxed Distance Gaze)'
+        };
+        document.getElementById('brock-depth-label').textContent = labels[depth];
+
+        document.querySelectorAll('.brock-depth-btn').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-depth') === depth;
+          btn.className = isMatch
+            ? 'brock-depth-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950 border border-cyan-300 cursor-pointer'
+            : 'brock-depth-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer';
+        });
+      }
+
+      document.querySelectorAll('.brock-depth-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          brockAutoCycle = false;
+          document.getElementById('btn-brock-auto').textContent = '🔄 Auto-Cycle: OFF';
+          setBrockDepth(btn.getAttribute('data-depth'));
+        });
+      });
+
+      document.getElementById('btn-brock-anaglyph').addEventListener('click', (e) => {
+        brockAnaglyph = !brockAnaglyph;
+        e.target.setAttribute('aria-pressed', String(brockAnaglyph));
+        e.target.textContent = brockAnaglyph ? '👓 Red/Cyan Balance: ON' : '👓 Red/Cyan Balance: OFF';
+      });
+
+      document.getElementById('btn-brock-auto').addEventListener('click', (e) => {
+        brockAutoCycle = !brockAutoCycle;
+        e.target.setAttribute('aria-pressed', String(brockAutoCycle));
+        e.target.textContent = brockAutoCycle ? '🔄 Auto-Cycle: ON' : '🔄 Auto-Cycle: OFF';
+      });
+
+      function triggerBrockGoldFusion() {
+        brockGoldFlash = 1.0;
+        playChime(587.33, 0.3);
+        addXp(15, 'Single-Bead Gold Convergence Locked!');
+      }
+
+      document.getElementById('btn-brock-lock-now').addEventListener('click', triggerBrockGoldFusion);
+
+      function renderBrockLoop(now) {
+        requestAnimationFrame(renderBrockLoop);
+        if (activeExercise !== 1) return;
+        if (brockCanvas.width === 0) resizeBrockCanvas();
+
+        const w = brockCanvas.width;
+        const h = brockCanvas.height;
+        const dpr = window.devicePixelRatio || 1;
+        const cx = w / 2;
+        const cy = h / 2;
+
+        brockCtx.clearRect(0, 0, w, h);
+
+        // Subtle optical grid rings
+        brockCtx.strokeStyle = 'rgba(34, 211, 238, 0.08)';
+        brockCtx.lineWidth = 1 * dpr;
+        [65, 125, 185].forEach((r) => {
+          brockCtx.beginPath();
+          brockCtx.arc(cx, cy, r * dpr, 0, Math.PI * 2);
+          brockCtx.stroke();
+        });
+
+        // 3 Depth Bead Positions (Far = top-center smaller, Mid = center, Near = lower-center larger)
+        const beads = [
+          { key: 'far', y: cy - 88 * dpr, radius: 15 * dpr, color: '#38bdf8', name: 'FAR' },
+          { key: 'mid', y: cy, radius: 23 * dpr, color: '#22d3ee', name: 'MID' },
+          { key: 'near', y: cy + 96 * dpr, radius: 33 * dpr, color: '#34d399', name: 'NEAR' }
+        ];
+
+        const activeBead = beads.find((b) => b.key === brockDepth) || beads[1];
+
+        // Draw physiological diplopia "X" strings intersecting cleanly at the active bead
+        const spreadX = w * 0.34;
+        brockCtx.lineWidth = 2.5 * dpr;
+
+        // Left-eye string (Cyan or Red in Anaglyph mode)
+        brockCtx.strokeStyle = brockAnaglyph ? 'rgba(244, 63, 94, 0.68)' : 'rgba(34, 211, 238, 0.45)';
+        brockCtx.beginPath();
+        brockCtx.moveTo(cx - spreadX, h - 14 * dpr);
+        brockCtx.lineTo(cx, activeBead.y);
+        brockCtx.lineTo(cx + spreadX * 0.45, 16 * dpr);
+        brockCtx.stroke();
+
+        // Right-eye string (Cyan)
+        brockCtx.strokeStyle = brockAnaglyph ? 'rgba(34, 211, 238, 0.72)' : 'rgba(251, 191, 36, 0.45)';
+        brockCtx.beginPath();
+        brockCtx.moveTo(cx + spreadX, h - 14 * dpr);
+        brockCtx.lineTo(cx, activeBead.y);
+        brockCtx.lineTo(cx - spreadX * 0.45, 16 * dpr);
+        brockCtx.stroke();
+
+        // Render all 3 beads
+        beads.forEach((bead) => {
+          const isTarget = bead.key === brockDepth;
+          const pulse = isTarget ? Math.sin(now / 260) * 3 * dpr : 0;
+          const r = bead.radius + pulse;
+
+          if (isTarget) {
+            // Outer golden focus halo
+            const grad = brockCtx.createRadialGradient(cx, bead.y, r * 0.3, cx, bead.y, r * 2.4);
+            grad.addColorStop(0, brockGoldFlash > 0.1 ? 'rgba(251, 191, 36, 0.85)' : 'rgba(251, 191, 36, 0.42)');
+            grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            brockCtx.fillStyle = grad;
+            brockCtx.beginPath();
+            brockCtx.arc(cx, bead.y, r * 2.4, 0, Math.PI * 2);
+            brockCtx.fill();
+          }
+
+          // Anaglyph subtle offset rings if enabled
+          if (brockAnaglyph && isTarget) {
+            brockCtx.strokeStyle = 'rgba(244, 63, 94, 0.85)';
+            brockCtx.lineWidth = 2.5 * dpr;
+            brockCtx.beginPath();
+            brockCtx.arc(cx - 4 * dpr, bead.y, r, 0, Math.PI * 2);
+            brockCtx.stroke();
+
+            brockCtx.strokeStyle = 'rgba(34, 211, 238, 0.85)';
+            brockCtx.beginPath();
+            brockCtx.arc(cx + 4 * dpr, bead.y, r, 0, Math.PI * 2);
+            brockCtx.stroke();
+          }
+
+          // Main Bead Sphere
+          brockCtx.fillStyle = isTarget ? '#fbbf24' : bead.color;
+          brockCtx.globalAlpha = isTarget ? 1 : 0.45;
+          brockCtx.beginPath();
+          brockCtx.arc(cx, bead.y, r, 0, Math.PI * 2);
+          brockCtx.fill();
+
+          // Center Fixation Pinpoint Dot (for crisp binocular lock)
+          brockCtx.fillStyle = '#040814';
+          brockCtx.beginPath();
+          brockCtx.arc(cx, bead.y, 3.5 * dpr, 0, Math.PI * 2);
+          brockCtx.fill();
+          brockCtx.globalAlpha = 1;
+        });
+
+        if (brockGoldFlash > 0) {
+          brockGoldFlash = Math.max(0, brockGoldFlash - 0.025);
+        }
+      }
+
+      // Rhythmic 3-2-1 hold timer for Brock String
+      setInterval(() => {
+        if (activeExercise !== 1) return;
+        if (brockHoldTimer > 0.1) {
+          brockHoldTimer = Math.max(0, brockHoldTimer - 0.1);
+          document.getElementById('brock-hold-badge').textContent = `Hold Steady: ${brockHoldTimer.toFixed(1)}s`;
+        } else {
+          brockGoldFlash = 1.0;
+          playChime(528, 0.25);
+          if (brockAutoCycle) {
+            const order = ['near', 'mid', 'far'];
+            const next = order[(order.indexOf(brockDepth) + 1) % order.length];
+            setBrockDepth(next);
+          } else {
+            brockHoldTimer = 3.0;
+          }
+        }
+      }, 100);
+
+      // -------------------- 6. EXERCISE 2: CLASSROOM EYE-CONTACT SIMULATOR --------------------
+      const STUDENTS = [
+        { id: 1, name: 'Marie', seat: 'Front Left', skin: '#8d5524', shirt: 'bg-cyan-600' },
+        { id: 2, name: 'Jean', seat: 'Front Center', skin: '#6b3e26', shirt: 'bg-amber-600' },
+        { id: 3, name: 'Esther', seat: 'Front Right', skin: '#a5694f', shirt: 'bg-emerald-600' },
+        { id: 4, name: 'Samuel', seat: 'Mid Left', skin: '#5c3824', shirt: 'bg-sky-600' },
+        { id: 5, name: 'Claire', seat: 'Mid Center', skin: '#9c6244', shirt: 'bg-indigo-600' },
+        { id: 6, name: 'David', seat: 'Mid Right', skin: '#73442c', shirt: 'bg-teal-600' },
+        { id: 7, name: 'Ruth', seat: 'Back Left', skin: '#8a5336', shirt: 'bg-rose-600' },
+        { id: 8, name: 'Paul', seat: 'Back Center', skin: '#5e3722', shirt: 'bg-amber-700' },
+        { id: 9, name: 'Nadège', seat: 'Back Right', skin: '#995e3d', shirt: 'bg-cyan-700' }
+      ];
+
+      let activeStudentId = 1;
+      let studentGazeHoldMs = 0;
+      let isHoveringActiveStudent = false;
+      let classroomStreak = 0;
+      const REQUIRED_HOLD_MS = 3200;
+
+      function pickNextStudent() {
+        const candidates = STUDENTS.filter((s) => s.id !== activeStudentId);
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        activeStudentId = chosen.id;
+        studentGazeHoldMs = 0;
+        document.getElementById('classroom-gaze-bar').style.width = '0%';
+        document.getElementById('classroom-prompt-text').innerHTML =
+          `Hold steady eye-to-eye gaze on <span class="text-cyan-300">${chosen.name} (${chosen.seat})</span>`;
+        renderClassroomGrid();
+      }
+
+      function confirmStudentEyeContact() {
+        classroomStreak += 1;
+        document.getElementById('classroom-streak').textContent = String(classroomStreak);
+        const student = STUDENTS.find((s) => s.id === activeStudentId);
+        playChime(660, 0.28);
+        addXp(20, `Locked steady eye contact with ${student ? student.name : 'Student'}!`);
+        pickNextStudent();
+      }
+
+      function renderClassroomGrid() {
+        const grid = document.getElementById('classroom-grid');
+        grid.innerHTML = '';
+
+        STUDENTS.forEach((student) => {
+          const isTarget = student.id === activeStudentId;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = isTarget
+            ? 'relative rounded-2xl p-3 sm:p-4 bg-slate-900 border-2 border-amber-400 gold-glow flex flex-col items-center gap-2 transition cursor-pointer'
+            : 'relative rounded-2xl p-3 sm:p-4 bg-slate-950/80 border border-slate-800 hover:border-slate-600 flex flex-col items-center gap-2 opacity-80 transition cursor-pointer';
+
+          card.innerHTML = `
+            ${isTarget ? '<span class="absolute top-2 right-2 text-sm animate-bounce" title="Hand raised">✋</span>' : ''}
+            <span class="text-[10px] font-bold uppercase tracking-wider ${isTarget ? 'text-amber-300' : 'text-slate-400'}">
+              ${student.seat}
+            </span>
+
+            <!-- Friendly Student Face with Clear Eye-Contact Bridge Target -->
+            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full flex flex-col items-center justify-center shadow-inner" style="background:${student.skin};">
+              <!-- Eyes Row -->
+              <div class="flex items-center justify-center gap-3.5 relative">
+                <!-- Left Eye -->
+                <div class="w-4 h-3 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                  <div class="w-2 h-2 rounded-full bg-slate-950"></div>
+                </div>
+                <!-- Center Eye-Bridge Alignment Dot (Target for Teacher) -->
+                ${isTarget ? '<div class="w-2.5 h-2.5 rounded-full bg-amber-300 ring-2 ring-slate-950 animate-ping"></div>' : ''}
+                <!-- Right Eye -->
+                <div class="w-4 h-3 rounded-full bg-white flex items-center justify-center overflow-hidden">
+                  <div class="w-2 h-2 rounded-full bg-slate-950"></div>
+                </div>
+              </div>
+              <!-- Friendly Smile -->
+              <div class="w-6 h-2.5 border-b-2 border-slate-950/75 rounded-b-full mt-2"></div>
+            </div>
+
+            <div class="text-center">
+              <div class="text-xs sm:text-sm font-extrabold ${isTarget ? 'text-white' : 'text-slate-300'}">${student.name}</div>
+              <div class="text-[10px] font-semibold ${isTarget ? 'text-cyan-300' : 'text-slate-500'}">
+                ${isTarget ? 'Look at Gold Eye Bridge' : 'Listening'}
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('pointerenter', () => {
+            if (isTarget) isHoveringActiveStudent = true;
+          });
+          card.addEventListener('pointerleave', () => {
+            if (isTarget) isHoveringActiveStudent = false;
+          });
+          card.addEventListener('click', () => {
+            if (isTarget) {
+              confirmStudentEyeContact();
+            } else {
+              showToast(`Focus on ${STUDENTS.find((s) => s.id === activeStudentId)?.name} first!`);
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('btn-confirm-student-gaze').addEventListener('click', confirmStudentEyeContact);
+
+      // Accumulate steady gaze progress when looking at / hovering active student
+      setInterval(() => {
+        if (activeExercise !== 2) return;
+        const increment = isHoveringActiveStudent ? 160 : 85;
+        studentGazeHoldMs += increment;
+        const pct = Math.min(100, Math.round((studentGazeHoldMs / REQUIRED_HOLD_MS) * 100));
+        document.getElementById('classroom-gaze-bar').style.width = `${pct}%`;
+
+        if (studentGazeHoldMs >= REQUIRED_HOLD_MS) {
+          confirmStudentEyeContact();
+        }
+      }, 100);
+
+      // -------------------- 7. EXERCISE 3: SMOOTH PURSUIT & CENTER GAZE LOCK --------------------
+      const pursuitCanvas = document.getElementById('pursuit-canvas');
+      const pursuitCtx = pursuitCanvas.getContext('2d');
+      let pursuitPattern = 'horizontal';
+      let pursuitPhase = 0;
+      let isCenterPaused = false;
+      let centerPauseTimer = 0;
+      let cooldownBeforeNextPause = 4.0;
+
+      function resizePursuitCanvas() {
+        const rect = pursuitCanvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          pursuitCanvas.width = rect.width * (window.devicePixelRatio || 1);
+          pursuitCanvas.height = rect.height * (window.devicePixelRatio || 1);
+        }
+      }
+
+      document.querySelectorAll('.pursuit-pattern-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pursuitPattern = btn.getAttribute('data-pattern');
+          isCenterPaused = false;
+          cooldownBeforeNextPause = 3.0;
+          document.querySelectorAll('.pursuit-pattern-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'pursuit-pattern-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 cursor-pointer'
+              : 'pursuit-pattern-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700 cursor-pointer';
+          });
+        });
+      });
+
+      function handlePursuitLock() {
+        if (isCenterPaused) {
+          isCenterPaused = false;
+          cooldownBeforeNextPause = 4.2;
+          playChime(784, 0.28);
+          addXp(20, 'Center Gaze Locked cleanly!');
+          document.getElementById('pursuit-status-text').textContent = 'Great lock! Resuming smooth tracking...';
+        } else {
+          showToast('Wait for the orb to pause at the center crosshair ("LOCK CENTER!")');
+        }
+      }
+
+      document.getElementById('btn-pursuit-lock').addEventListener('click', handlePursuitLock);
+
+      let lastFrameTime = performance.now();
+      function renderPursuitLoop(now) {
+        requestAnimationFrame(renderPursuitLoop);
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        if (activeExercise !== 3) return;
+        if (pursuitCanvas.width === 0) resizePursuitCanvas();
+
+        const w = pursuitCanvas.width;
+        const h = pursuitCanvas.height;
+        const dpr = window.devicePixelRatio || 1;
+        const cx = w / 2;
+        const cy = h / 2;
+        const ampX = w * 0.36;
+        const ampY = h * 0.32;
+
+        let orbX = cx;
+        let orbY = cy;
+
+        if (isCenterPaused) {
+          centerPauseTimer -= dt;
+          if (centerPauseTimer <= 0) {
+            isCenterPaused = false;
+            cooldownBeforeNextPause = 4.5;
+            document.getElementById('pursuit-status-text').textContent = 'Tracking smoothly — keep head still...';
+          }
+        } else {
+          pursuitPhase += dt * 1.45;
+          cooldownBeforeNextPause -= dt;
+
+          if (pursuitPattern === 'horizontal') {
+            orbX = cx + Math.sin(pursuitPhase) * ampX;
+            orbY = cy;
+          } else if (pursuitPattern === 'vertical') {
+            orbX = cx;
+            orbY = cy + Math.sin(pursuitPhase) * ampY;
+          } else if (pursuitPattern === 'figure8') {
+            orbX = cx + Math.sin(pursuitPhase) * ampX;
+            orbY = cy + Math.sin(pursuitPhase * 2) * (ampY * 0.72);
+          } else {
+            orbX = cx + Math.sin(pursuitPhase) * ampX;
+            orbY = cy + Math.sin(pursuitPhase) * ampY;
+          }
+
+          // Trigger a center pause when orb passes close to center
+          const distFromCenter = Math.hypot(orbX - cx, orbY - cy);
+          if (cooldownBeforeNextPause <= 0 && distFromCenter < 18 * dpr) {
+            isCenterPaused = true;
+            centerPauseTimer = 2.6;
+            orbX = cx;
+            orbY = cy;
+            playChime(528, 0.2);
+            document.getElementById('pursuit-status-text').textContent = '🔒 LOCK CENTER! Hold both eyes straight ahead & tap Space!';
+          }
+        }
+
+        pursuitCtx.clearRect(0, 0, w, h);
+
+        // Center Straight-Ahead Alignment Crosshair Ring
+        pursuitCtx.strokeStyle = isCenterPaused ? 'rgba(251, 191, 36, 0.9)' : 'rgba(34, 211, 238, 0.28)';
+        pursuitCtx.lineWidth = (isCenterPaused ? 3 : 1.5) * dpr;
+        pursuitCtx.beginPath();
+        pursuitCtx.arc(cx, cy, 32 * dpr, 0, Math.PI * 2);
+        pursuitCtx.stroke();
+
+        // Crosshair lines
+        pursuitCtx.beginPath();
+        pursuitCtx.moveTo(cx - 46 * dpr, cy);
+        pursuitCtx.lineTo(cx + 46 * dpr, cy);
+        pursuitCtx.moveTo(cx, cy - 46 * dpr);
+        pursuitCtx.lineTo(cx, cy + 46 * dpr);
+        pursuitCtx.stroke();
+
+        // Glowing Pursuit Orb
+        const orbRadius = 18 * dpr;
+        const glow = pursuitCtx.createRadialGradient(orbX, orbY, 2 * dpr, orbX, orbY, orbRadius * 2.5);
+        glow.addColorStop(0, isCenterPaused ? 'rgba(251, 191, 36, 0.95)' : 'rgba(34, 211, 238, 0.9)');
+        glow.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        pursuitCtx.fillStyle = glow;
+        pursuitCtx.beginPath();
+        pursuitCtx.arc(orbX, orbY, orbRadius * 2.5, 0, Math.PI * 2);
+        pursuitCtx.fill();
+
+        pursuitCtx.fillStyle = isCenterPaused ? '#fbbf24' : '#22d3ee';
+        pursuitCtx.beginPath();
+        pursuitCtx.arc(orbX, orbY, orbRadius, 0, Math.PI * 2);
+        pursuitCtx.fill();
+
+        // Crisp center dot inside orb
+        pursuitCtx.fillStyle = '#040814';
+        pursuitCtx.beginPath();
+        pursuitCtx.arc(orbX, orbY, 4 * dpr, 0, Math.PI * 2);
+        pursuitCtx.fill();
+
+        if (isCenterPaused) {
+          pursuitCtx.fillStyle = '#fbbf24';
+          pursuitCtx.font = `800 ${14 * dpr}px Inter, sans-serif`;
+          pursuitCtx.textAlign = 'center';
+          pursuitCtx.fillText('LOCK CENTER!', cx, cy - 44 * dpr);
+        }
+      }
+
+      // -------------------- 8. KEYBOARD SPACEBAR SHORTCUT --------------------
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && document.activeElement?.tagName !== 'BUTTON') {
+          e.preventDefault();
+          if (activeExercise === 1) triggerBrockGoldFusion();
+          else if (activeExercise === 2) confirmStudentEyeContact();
+          else if (activeExercise === 3) handlePursuitLock();
+        }
+      });
+
+      // -------------------- 9. OPTIONAL LIVE WEBCAM ALIGNMENT MIRROR --------------------
+      const btnToggleWebcam = document.getElementById('btn-toggle-webcam');
+      const webcamVideo = document.getElementById('webcam-video');
+      const webcamFallback = document.getElementById('webcam-fallback');
+      const webcamStatusMsg = document.getElementById('webcam-status-msg');
+      let webcamStream = null;
+
+      function stopWebcam() {
+        if (webcamStream) {
+          webcamStream.getTracks().forEach((track) => track.stop());
+          webcamStream = null;
+        }
+        webcamVideo.srcObject = null;
+        webcamVideo.classList.add('hidden');
+        webcamFallback.classList.remove('hidden');
+        btnToggleWebcam.textContent = '📷 Enable Mirror';
+        btnToggleWebcam.className =
+          'px-3 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs transition cursor-pointer shrink-0';
+      }
+
+      async function startWebcam() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          webcamStatusMsg.textContent =
+            'Camera API unavailable in this browser context. You can continue all eye exercises normally using the crosshair guide!';
+          showToast('Camera unavailable — continuing in standard mode');
+          return;
+        }
+        try {
+          webcamStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+            audio: false
+          });
+          webcamVideo.srcObject = webcamStream;
+          webcamVideo.classList.remove('hidden');
+          webcamFallback.classList.add('hidden');
+          btnToggleWebcam.textContent = '⏹ Stop Mirror';
+          btnToggleWebcam.className =
+            'px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs transition cursor-pointer shrink-0';
+          showToast('Live Alignment Mirror active (100% local in browser)');
+        } catch (err) {
+          webcamStatusMsg.textContent =
+            'Camera permission was declined or no webcam was detected. All 4 eye-training drills remain 100% playable without a camera!';
+          showToast('Camera not enabled — using standard screen mode');
+        }
+      }
+
+      btnToggleWebcam.addEventListener('click', () => {
+        if (webcamStream) {
+          stopWebcam();
+        } else {
+          startWebcam();
+        }
+      });
+
+      // -------------------- 10. INITIALIZATION --------------------
+      window.addEventListener('resize', () => {
+        resizeBrockCanvas();
+        resizePursuitCanvas();
+      });
+
+      updateHeaderStats();
+      setBrockDepth('mid');
+      pickNextStudent();
+      resizeBrockCanvas();
+      resizePursuitCanvas();
+      requestAnimationFrame(renderBrockLoop);
+      requestAnimationFrame(renderPursuitLoop);
+    })();
+  </script>
+</body>
+</html>
